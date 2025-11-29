@@ -1,0 +1,44 @@
+.custom-cursor {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border: 2px solid #00fff7;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 0 20px rgba(0, 255, 247, 0.5),
+              0 0 40px rgba(0, 255, 247, 0.3);
+}
+
+.custom-cursor.pointer {
+  width: 60px;
+  height: 60px;
+  border-color: #ff00e1;
+  box-shadow: 0 0 30px rgba(255, 0, 225, 0.6),
+              0 0 50px rgba(255, 0, 225, 0.4);
+}
+
+.cursor-dot {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: #00fff7;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px #00fff7;
+  transition: background 0.3s ease;
+}
+
+.custom-cursor.pointer + .cursor-dot {
+  background: #ff00e1;
+  box-shadow: 0 0 15px #ff00e1;
+}
+
+/* Hide default cursor */
+* {
+  cursor: none !important;
+}

@@ -1,0 +1,80 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 5%;
+  background: rgba(10, 10, 10, 0.95);
+  border-bottom: 1px solid rgba(0, 255, 247, 0.2);
+  z-index: 1000;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+  background: rgba(10, 10, 10, 0.98);
+  box-shadow: 0 8px 32px rgba(0, 255, 247, 0.15);
+  border-bottom: 1px solid rgba(0, 255, 247, 0.4);
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #00fff7;
+  text-shadow: 0 0 15px #00fff7;
+  letter-spacing: 2px;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.navbar.scrolled .logo {
+  text-shadow: 0 0 25px #00fff7, 0 0 40px #00fff7;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.nav-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  position: relative;
+  white-space: nowrap;
+  padding-bottom: 0.3rem;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #00fff7, #ff00e1);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-links a:hover {
+  color: #ff00e1;
+  text-shadow: 0 0 10px #ff00e1;
+  transform: translateY(-2px);
+}
+.nav-links a.active {
+  color: #00fff7;
+  text-shadow: 0 0 15px #00fff7;
+}
+
+.nav-links a.active::after {
+  width: 100%;
+}
